@@ -21,6 +21,7 @@
     const move = ease(range(p, .38, .74));
 
     s.setProperty('--ao', turn.toFixed(3));
+    s.setProperty('--sq', (1 - Math.sin(Math.PI * turn) * .5).toFixed(3));
     s.setProperty('--ws', (1 + turn * .08).toFixed(3));
     s.setProperty('--bs', (1 + p * .06).toFixed(4));
     s.setProperty('--wo', (1 - move).toFixed(3));

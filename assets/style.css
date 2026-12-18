@@ -123,8 +123,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   0%, 100% { transform: scaleX(1); opacity: 1; }
   50%      { transform: scaleX(.82); opacity: .55; }
 }
-.hp-angle { opacity: var(--ao, 0); }
-.hp-front { opacity: calc(1 - var(--ao, 0) * 1.8); }
+/* rear (official hero angle) turns round to the open screen: squeeze sideways mid-turn while the two shots swap */
+.hp { transform: scaleX(var(--sq, 1)); }
+.hp-rear  { opacity: calc(1.75 - var(--ao, 0) * 2.5); }
+.hp-angle { opacity: calc(var(--ao, 0) * 2.5 - .75); }
 
 .hero-copy {
   position: absolute; left: clamp(24px, 6.5vw, 96px); top: 50%;
@@ -269,7 +271,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .chip:hover { background: #fff; }
 .chip-btn {
-  display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
   font-size: 15px; font-weight: 500; color: var(--ink); text-align: left;
 }
 .chip-label i { font-style: normal; color: #9a9a9e; margin: 0 2px; }
